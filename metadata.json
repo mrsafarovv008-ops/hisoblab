@@ -1,0 +1,6 @@
+{
+  "name": "HisobLab — Onlayn Matematika Platformasi",
+  "description": "O'zbek tilidagi zamonaviy, o'yinlashtirilgan onlayn matematika o'rganish platformasi: video va LaTeX darslar, vazifalar, savol-javob, o'qituvchi bilan chat, 1 ga 1 bellashuv va reyting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

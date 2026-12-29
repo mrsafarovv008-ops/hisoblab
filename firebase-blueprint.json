@@ -1,0 +1,347 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account info containing email, role, approval status, and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "teacherApproved": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "grade": { "type": "number" },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 400 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "points": { "type": "number" },
+        "weeklyPoints": { "type": "number" },
+        "streak": { "type": "number" },
+        "lastActiveDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "teacherApproved", "grade", "points", "weeklyPoints", "streak"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public non-PII user profile for leaderboards, teacher cards, comments, and Q&A.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "teacherApproved": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "grade": { "type": "number" },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 400 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "points": { "type": "number" },
+        "weeklyPoints": { "type": "number" },
+        "streak": { "type": "number" },
+        "tier": { "type": "string", "enum": ["Bronza", "Kumush", "Oltin", "Olmos"] },
+        "completedLessonsCount": { "type": "number" },
+        "helpfulAnswersCount": { "type": "number" },
+        "badges": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "teacherApproved", "grade", "points", "weeklyPoints", "streak", "tier"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Mathematics lesson with video URL, content, LaTeX formulas, and optional live session link.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "grade": { "type": "number" },
+        "topic": { "type": "string", "enum": ["Algebra", "Geometriya", "Mantiq", "Trigonometriya", "Ehtimollik"] },
+        "durationMinutes": { "type": "number" },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "content": { "type": "string", "minLength": 5, "maxLength": 10000 },
+        "latexFormula": { "type": "string", "maxLength": 600 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 80 },
+        "liveAt": { "type": "string", "maxLength": 40 },
+        "liveLink": { "type": "string", "maxLength": 500 },
+        "pointsReward": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "grade", "topic", "durationMinutes", "summary", "content", "teacherId", "teacherName", "pointsReward"]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Tracks completed lessons per student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lessonId"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Homework assignment created by an approved teacher or admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "latexFormula": { "type": "string", "maxLength": 600 },
+        "grade": { "type": "number" },
+        "topic": { "type": "string", "enum": ["Algebra", "Geometriya", "Mantiq", "Trigonometriya", "Ehtimollik"] },
+        "dueDate": { "type": "string", "maxLength": 30 },
+        "maxPoints": { "type": "number" },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "grade", "topic", "dueDate", "maxPoints", "teacherId", "teacherName"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Student assignment submission with optional uploaded image or PDF URL and teacher grading.",
+      "type": "object",
+      "properties": {
+        "assignmentId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 80 },
+        "studentGrade": { "type": "number" },
+        "textAnswer": { "type": "string", "maxLength": 4000 },
+        "fileUrl": { "type": "string", "maxLength": 500 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileType": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["submitted", "graded"] },
+        "score": { "type": "number" },
+        "feedback": { "type": "string", "maxLength": 1500 },
+        "gradedBy": { "type": "string", "maxLength": 128 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "gradedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assignmentId", "studentId", "studentName", "status"]
+    },
+    "LessonComment": {
+      "title": "LessonComment",
+      "description": "Comment or reply under a specific lesson.",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorRole": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "authorId", "authorName", "authorRole", "body"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Q&A question posted by users with optional image attachment.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "body": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "latexFormula": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "imageName": { "type": "string", "maxLength": 200 },
+        "topic": { "type": "string", "enum": ["Algebra", "Geometriya", "Mantiq", "Trigonometriya", "Ehtimollik"] },
+        "grade": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "bestAnswerId": { "type": "string", "maxLength": 128 },
+        "answersCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "topic", "grade", "authorId", "authorName", "answersCount"]
+    },
+    "Answer": {
+      "title": "Answer",
+      "description": "Answer to a Q&A question with optional image attachment.",
+      "type": "object",
+      "properties": {
+        "questionId": { "type": "string", "maxLength": 128 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 3000 },
+        "latexFormula": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "imageName": { "type": "string", "maxLength": 200 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorRole": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "isBest": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionId", "body", "authorId", "authorName", "authorRole", "isBest"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Direct conversation between two users. Visible only to participants, or admin when reported.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 260 },
+        "participantIds": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "hasReport": { "type": "boolean" },
+        "lastReportId": { "type": "string", "maxLength": 128 },
+        "lastMessageText": { "type": "string", "maxLength": 1000 },
+        "lastMessageSenderId": { "type": "string", "maxLength": 128 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantIds", "hasReport"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a direct chat room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "maxLength": 260 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "senderRole": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "recipientId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "senderRole", "recipientId", "text"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Abuse/complaint report submitted by users for admin moderation.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "reporterName": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "enum": ["teacher", "lesson", "chat", "question", "comment", "answer"] },
+        "targetId": { "type": "string", "maxLength": 260 },
+        "targetName": { "type": "string", "maxLength": 120 },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "targetId", "reason", "status"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for a specific user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 400 },
+        "type": { "type": "string", "enum": ["grade", "reply", "chat", "badge", "approval", "duel"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "read"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin allowlist document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["uid"]
+    },
+    "MetaDoc": {
+      "title": "MetaDoc",
+      "description": "Application metadata such as one-time seed sentinel flag.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "DuelSet": {
+      "title": "DuelSet",
+      "description": "Teacher-private 1v1 duel question set including verified answers. Readable only by owning approved teacher or admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "groupName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "joinCode": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "topic": { "type": "string", "enum": ["Algebra", "Geometriya", "Mantiq", "Trigonometriya", "Ehtimollik"] },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard", "very_hard"] },
+        "questionTimeSec": { "type": "number" },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 80 },
+        "source": { "type": "string", "enum": ["teacher", "ai", "mixed"] },
+        "status": { "type": "string", "enum": ["draft", "open", "closed"] },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "groupName", "topic", "difficulty", "questionTimeSec", "teacherId", "teacherName", "source", "status", "questions"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup records."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/MetaDoc" },
+      "description": "One-time metadata and seed flags."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user account records isolated to owner or admin."
+    },
+    "/publicUsers/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Non-PII public user profiles for leaderboard, comments, and teacher listings."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Mathematics lessons with LaTeX and live schedules."
+    },
+    "/lessonProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Completed lesson tracking per student."
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Homework assignments posted by teachers."
+    },
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Student assignment submissions and grades."
+    },
+    "/lessonComments/{commentId}": {
+      "schema": { "$ref": "#/entities/LessonComment" },
+      "description": "Comments and replies under lessons."
+    },
+    "/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/Question" },
+      "description": "Community math Q&A questions."
+    },
+    "/questions/{questionId}/answers/{answerId}": {
+      "schema": { "$ref": "#/entities/Answer" },
+      "description": "Answers to Q&A questions."
+    },
+    "/chatRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Private chat rooms visible only to participants or admin when reported."
+    },
+    "/chatRooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Private chat messages inside a chat room."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "User complaints and moderation reports."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Per-user in-app notifications."
+    },
+    "/duelSets/{setId}": {
+      "schema": { "$ref": "#/entities/DuelSet" },
+      "description": "Teacher-private 1v1 duel question sets with verified answers."
+    }
+  }
+}
